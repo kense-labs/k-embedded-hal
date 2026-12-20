@@ -1,4 +1,4 @@
-namespace core;
+namespace embedded_hal_core;
 
 import std;
 

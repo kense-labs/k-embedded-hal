@@ -1,7 +1,7 @@
 namespace embedded_hal;
 
 import std;
-import .internal.core;
+import .internal.embedded_hal_core;
 
 struct PinSpec {
     ok:     bool = false,
@@ -19,7 +19,7 @@ fn hal_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn describe_pin(port: i64, pin: i64, mode: i64, alt_fn: i64) -> PinSpec {
-    if !core::port_pin_ok(port, pin) || mode < 0 || mode > 3 {
+    if !embedded_hal_core::port_pin_ok(port, pin) || mode < 0 || mode > 3 {
         return PinSpec { ok: false, rc: 1, .. };
     }
     if mode == 2 && (alt_fn < 0 || alt_fn > 15) {
